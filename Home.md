@@ -1,1 +1,27 @@
-Welcome to the dsh-smart-provider wiki!
+# dsh-smart-provider Wiki
+
+欢迎来到 `dsh-smart-provider`（DSH 智能模型路由）的 Wiki。
+
+`smart` 是一个 DSH 元提供商：它本身不调用任何大模型 API，而是在你**已配置的供应商路由**之间按序故障转移，并提供离线成本统计。它是**通用智能路由**，不是某一个账号的「省钱脚本」——四个目标是省钱 / 高性能 / 高能力 / 复合（智能），由每个用户按自己的需要选；代码默认是中立的（均衡权重 .25，不偏向任何单一目标），「省钱优先」是用户自己的 `cost-first` 配置，不是出厂默认。
+
+当前状态：插件已安装并启用，已设为默认模型，插件状态 ACTIVE。智能路由默认生效；省钱链路、配置页真读写、P1（资源自适应 / 中立默认 / 动态链）、P2（两层智能路由，默认关闭）均已落地并独立验收。路由顺序随用户实时注册表与配置决定，本 Wiki 不写死具体数字。
+
+## 页面导航
+
+- [安装](Installation) —— 安装前提、bundle 结构、自定义路由与验证命令
+- [配置](Configuration) —— chains / accounts / ranking / routing 的字段与示例
+- [使用](Usage) —— smart/auto 的选路与回退、跳次记录、成本查询
+- [常见问题](FAQ) —— 中立默认、离线计价、默认关闭项等疑问
+- [变更记录](Changelog) —— 2.0.0 工程标准补齐
+
+## 能力速览
+
+- 智能路由默认生效，`smart/auto` 是默认模型。
+- 可选省钱链路：免费路由 `x-opencode-free`（`hy4-flash-free`）由 `tier: free` 排在链首，402/配额错误回退到付费路由。
+- 账号池：模型与账号是两个正交维度；账号级冷却，某个账号 402 只跳过该账号。
+- 仅在响应建立前回退；一旦发出任意内容块，响应即提交，`ABORTED` 永不回退。
+- 逐次尝试以可忽略插件记录 `plugin:dsh-smart-provider/hop-selected` 写入会话。
+- 离线成本统计：读真实 `cost.jsonl`，设置页成本 Tab 走 `@Remote` 真账。
+- P1 账号择优 ranking 与 P2 两层路由 routing 均默认关闭，关闭时行为逐字节等于现状。
+
+设计依据：父工作区的 `meta-provider-设计方案.md`、`多账号池设计方案.md`、`方案盲点审查.md`。更完整说明见主仓库 `README.md` 与 `docs/DETAIL.md`。
